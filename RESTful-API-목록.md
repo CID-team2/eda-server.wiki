@@ -14,12 +14,12 @@ RESTful API 목록
 ### 1.1.6. 인터페이스 일관성
 
 ## 1.2. REST API 설계 기본 규칙
-(출처: https://gmlwjd9405.github.io/2018/09/21/rest-and-restful.html)
-
+(출처: https://gmlwjd9405.github.io/2018/09/21/rest-and-restful.html)   
 참고: 리소스 원형 분류
 * 다큐먼트: 객체 인스턴스나 DB 레코드와 유사한 개념
 * 컬렉션: 서버에서 관리하는 디렉터리라는 리소스
 * 스토어: 클라이언트에서 관리하는 리소스 저장소
+
 1. 리소스는 동사보다는 명사를, 대문자보다는 소문자를 사용한다.
 2. 다큐먼트 이름으로는 단수명사를, 컬렉션과 스토어의 이름으로는 복수명사를 사용한다.
 3. 행위는 HTTP Method로 표현하고, URI에 행위에 대한 동사표현과 메소드 이름이 들어가면 안 된다.
@@ -30,7 +30,7 @@ RESTful API 목록
 2. URI 마지막 문자로 슬래시(/)를 포함하지 않는다.
 3. URI가 길어질 경우 밑줄(_) 대신 하이픈(-)으로 가독성을 높인다.
 4. 대문자 사용은 피한다.
-5. 파일확장자는 포함하지 않는다.
+5. 파일확장자는 포함하지 않고, Accept header를 대신 사용한다.
 
 # 2. 요청 타입에 따른 분류
 ## 2.1. GET
@@ -38,18 +38,22 @@ RESTful API 목록
 ## 2.3. PUT
 
 # 3. 요청 내용 및 대상에 따른 분류
+아래에는 요청 내용과 대상에 따라 대응하는 HTTP request를 쓰고 response의 형식을 JSON으로 표현하였다.
 
+표기법 참고: 값이 아니라 값의 종류(변수명)을 표현할 때 URI에서는 {variable}으로, JSON에서는 javascript 문법을 차용하여 `${variable}`으로 표기하였다.   
 ## 3.1. Dataset의 list 요청
-GET /api/v1/dataset/
-Response
-[‘dataset_name1’, ‘dataset_name2’, ...]
+HTTP request:   
+GET /api/v1/datasets   
+Response:  
+[`${dataset_name1}`, `${dataset_name2}`, ...]
 
 ## 3.2. Dataset의 metadata 요청
 Metadata에는 해당 dataset의 column list를 포함한 다양한 정보들이 포함된다. 자세한 내용은 아래의 response를 참고하자.
-GET /api/v1/dataset/{data_name}
-Response
-{
-	“name”: str
+HTTP request:   
+GET /api/v1/datasets/{data_name}   
+Response:   
+{   
+	“name”: '
 	“source”: str
 	“data_count”: int
 	“created_time”: date

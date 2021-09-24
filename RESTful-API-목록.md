@@ -3,15 +3,22 @@ RESTful API 목록
 
 # 1. RESTful API란?
 다음 링크의 글을 읽어보자. 정리는 나중에 할 것이다.
-[링크](https://www.redhat.com/ko/topics/api/what-is-a-rest-api)
+[링크](https://gmlwjd9405.github.io/2018/09/21/rest-and-restful.html)
 
-RESTful API 목록
+# 2. 요청 타입에 따른 분류
+## 2.1. GET
+## 2.2. POST
+## 2.3. PUT
 
-Data set list 요청
+# 3. 요청 대상에 따른 분류
+
+## 3.1. Dataset의 list 요청
 GET /api/v1/dataset/
 Response
 [‘dataset_name1’, ‘dataset_name2’, ...]
-Data set metadata(column list 포함) 요청
+
+## 3.2. Dataset의 metadata 요청
+Metadata에는 해당 dataset의 column list를 포함한 다양한 정보들이 포함된다. 자세한 내용은 아래의 response를 참고하자.
 GET /api/v1/dataset/{data_name}
 Response
 {
@@ -29,7 +36,8 @@ ColumnDTO
 	“type”: str
 }
 404: not exist
-Feature view 정의
+
+## 3.3. Feature view 정의
 POST /api/v1/feature-view/
 FeatureViewDTO
 {
@@ -48,7 +56,8 @@ FeatureDTO
 Response
 200: success
 409: already exist
-Feature view list 요청
+
+## 3.3. Feature view list 요청
 GET /api/v1/feature-view/{dataset_name}
 Response
 [‘view_name1’, ‘view_name2’, ... ]
@@ -64,7 +73,7 @@ Response
 404: not exist
 str: ‘feature view does not exist’ or ‘dataset does not exist’
 
-Feature 요청 (통계량, 실데이터)
+## 3.4. Feature 요청 (통계량, 실데이터)
 GET /api/v1/feature
 {
 	“dataset_name”: str,

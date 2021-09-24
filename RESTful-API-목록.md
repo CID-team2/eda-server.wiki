@@ -15,6 +15,7 @@ RESTful API 목록
 
 ## 1.2. REST API 설계 기본 규칙
 (출처: https://gmlwjd9405.github.io/2018/09/21/rest-and-restful.html)
+
 참고: 리소스 원형 분류
 * 다큐먼트: 객체 인스턴스나 DB 레코드와 유사한 개념
 * 컬렉션: 서버에서 관리하는 디렉터리라는 리소스

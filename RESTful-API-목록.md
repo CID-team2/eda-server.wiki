@@ -1,4 +1,12 @@
-필요한 RESTful API 목록
+RESTful API 목록
+=================
+
+# 1. RESTful API란?
+다음 링크의 글을 읽어보자. 정리는 나중에 할 것이다.
+[링크](https://www.redhat.com/ko/topics/api/what-is-a-rest-api)
+
+RESTful API 목록
+
 Data set list 요청
 GET /api/v1/dataset/
 Response

@@ -16,9 +16,9 @@ RESTful API 목록
 ## 1.2. REST API 설계 기본 규칙
 (출처: https://gmlwjd9405.github.io/2018/09/21/rest-and-restful.html)   
 참고: 리소스 원형 분류
-* 다큐먼트: 객체 인스턴스나 DB 레코드와 유사한 개념
-* 컬렉션: 서버에서 관리하는 디렉터리라는 리소스
-* 스토어: 클라이언트에서 관리하는 리소스 저장소
+>* 다큐먼트: 객체 인스턴스나 DB 레코드와 유사한 개념
+>* 컬렉션: 서버에서 관리하는 디렉터리라는 리소스
+>* 스토어: 클라이언트에서 관리하는 리소스 저장소
 
 1. 리소스는 동사보다는 명사를, 대문자보다는 소문자를 사용한다.
 2. 다큐먼트 이름으로는 단수명사를, 컬렉션과 스토어의 이름으로는 복수명사를 사용한다.
@@ -40,26 +40,29 @@ RESTful API 목록
 # 3. 요청 내용 및 대상에 따른 분류
 아래에는 요청 내용과 대상에 따라 대응하는 HTTP request를 쓰고 response의 형식을 JSON으로 표현하였다.
 
-표기법 참고: 값이 아니라 값의 종류(변수명)을 표현할 때 URI에서는 {variable}으로, JSON에서는 javascript 문법을 차용하여 `${variable}`으로 표기하였다.   
+표기법 참고: 값이 아니라 값의 종류(변수명)을 표현할 때 URI에서는 {variable}으로, JSON에서는 javascript 문법을 차용하여 ```${variable}```으로 표기하였다.   
 ## 3.1. Dataset의 list 요청
+``` Javascript
 HTTP request:   
-GET /api/v1/datasets   
+GET /api/v1/datasets
 Response:  
-[`${dataset_name1}`, `${dataset_name2}`, ...]
+[${dataset_name1}, ${dataset_name2}, ...]
+```
 
 ## 3.2. Dataset의 metadata 요청
 Metadata에는 해당 dataset의 column list를 포함한 다양한 정보들이 포함된다. 자세한 내용은 아래의 response를 참고하자.
+``` js
 HTTP request:   
-GET /api/v1/datasets/{data_name}   
+GET /api/v1/datasets/{data_name}
 Response:   
 {   
-	“name”: '
-	“source”: str
-	“data_count”: int
-	“created_time”: date
-	“modified_time”: date
-	“columns”: list<ColumnDTO>
-	(“data_samples”: list) (사용자가 raw 데이터 형식을 안다고 가정 - 추후 샘플 데이터를 보여주는 것으로 확장)
+    “name”: ${name}                 // Dataset의 이름: str   
+    “source”: ${source}             // Dataset의 출처: str   
+    “data_count”: ${data_count}     // Dataset의 총 data(row) 수: int   
+    “created_time”: ${created_time} // Dataset의 생성 시간: Date   
+    “modified_time”: ${mod_time}    // Dataset의 마지막 수정 시간: Date   
+    “columns”: list<ColumnDTO>
+    (“data_samples”: list) (사용자가 raw 데이터 형식을 안다고 가정 - 추후 샘플 데이터를 보여주는 것으로 확장)
 }
 ColumnDTO
 {
@@ -67,6 +70,7 @@ ColumnDTO
 	“type”: str
 }
 404: not exist
+```
 
 ## 3.3. Feature view 정의
 POST /api/v1/feature-view/

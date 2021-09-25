@@ -1,7 +1,7 @@
-RESTful API 목록
+REST API 목록
 =================
 
-# 1. RESTful API란?
+# 1. REST API란?
 다음 링크의 글을 읽어보자. 정리는 나중에 할 것이다.
 [링크](https://gmlwjd9405.github.io/2018/09/21/rest-and-restful.html)
 
@@ -45,7 +45,7 @@ RESTful API 목록
 ``` Javascript
 HTTP request:   
 GET /api/v1/datasets
-Response:  
+Response:
 [${dataset_name1}, ${dataset_name2}, ...]
 ```
 
@@ -56,18 +56,18 @@ HTTP request:
 GET /api/v1/datasets/{data_name}
 Response:   
 {   
-    “name”: ${name}                 // Dataset의 이름: str   
-    “source”: ${source}             // Dataset의 출처: str   
+    “name”: ${dataset_name}         // Dataset의 이름: str   
+    “source”: ${dataset_source}     // Dataset의 출처: str   
     “data_count”: ${data_count}     // Dataset의 총 data(row) 수: int   
     “created_time”: ${created_time} // Dataset의 생성 시간: Date   
     “modified_time”: ${mod_time}    // Dataset의 마지막 수정 시간: Date   
-    “columns”: list<ColumnDTO>
+    “columns”: ${column_list}       // Dataset의 column list: list<ColumnDTO>
     (“data_samples”: list) (사용자가 raw 데이터 형식을 안다고 가정 - 추후 샘플 데이터를 보여주는 것으로 확장)
 }
 ColumnDTO
 {
-	“name”: str
-	“type”: str
+	“name”: ${column_name}          // Column의 이름: str
+	“type”: ${column_data_type}		// Column의 datatype: str ("int", "string", ...)
 }
 404: not exist
 ```

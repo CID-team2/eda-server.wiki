@@ -67,7 +67,7 @@ Response:
 ColumnDTO
 {
 	“name”: ${column_name},         // Column의 이름: str
-	“type”: ${column_data_type}		// Column의 datatype: str ("int", "string", ...)
+	“type”: ${column_data_type}	// Column의 datatype: str ("int", "string", ...)
 }
 404: not exist
 ```
@@ -82,12 +82,12 @@ FeatureViewDTO
 {
 	“name”: ${view_name},			// Feature view의 이름: str
 	“features”: ${feature_list}		// Feature view를 구성하는 feature의 목록:
-									// list<FeatureDTO>
+						// list<FeatureDTO>
 }
 FeatureDTO
 {
 	“name”: ${feature_name},		// Feature의 이름: str
-	“column_name”: ${column_name}	// Feature를 실제로 채우는 dataset의 column 이름: str
+	“column_name”: ${column_name}	        // Feature를 실제로 채우는 dataset의 column 이름: str
 	// 이하에서 location을 어떻게 할지...
 	“column_name2”: str (for loc) Optional
 	“data_type”: str (‘int’, ‘float’, ‘bool’, ‘date’, ‘str’, ‘loc’)
@@ -115,9 +115,9 @@ GET /api/v1/feature-view/{dataset_name}/{view_name}
 Response:
 {
 	“name”: ${view_name},			// Feature view의 이름: str
-	“dataset_name”: ${dataset_name},// Feature view가 정의된 dataset의 이름: str
+	“dataset_name”: ${dataset_name},        // Feature view가 정의된 dataset의 이름: str
 	“features”: ${feature_list}		// View를 구성하는 feature의 list: list<FeatureDTO>
-} 									// FeatureDTO는 Feature view 정의 때와 동일
+} 						// FeatureDTO는 Feature view 정의 때와 동일
 404: not exist
 str: ‘feature view does not exist’ or ‘dataset does not exist’	// 두 가지 case
 ```

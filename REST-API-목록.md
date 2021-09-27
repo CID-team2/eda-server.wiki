@@ -42,7 +42,7 @@ REST API 목록
 
 표기법 참고: 값이 아니라 값의 종류(변수명)을 표현할 때 URI에서는 {variable}으로, JSON에서는 javascript 문법을 차용하여 ```${variable}```으로 표기하였다.   
 ## 3.1. Dataset의 list 요청
-``` Javascript
+``` 
 HTTP request:   
 GET /api/v1/datasets
 Response:
@@ -51,39 +51,44 @@ Response:
 
 ## 3.2. Dataset의 metadata 요청
 Metadata에는 해당 dataset의 column list를 포함한 다양한 정보들이 포함된다. 자세한 내용은 아래의 response를 참고하자.
-``` js
+``` 
 HTTP request:   
 GET /api/v1/datasets/{data_name}
 Response:   
 {   
-    “name”: ${dataset_name}         // Dataset의 이름: str   
-    “source”: ${dataset_source}     // Dataset의 출처: str   
-    “data_count”: ${data_count}     // Dataset의 총 data(row) 수: int   
-    “created_time”: ${created_time} // Dataset의 생성 시간: Date   
-    “modified_time”: ${mod_time}    // Dataset의 마지막 수정 시간: Date   
-    “columns”: ${column_list}       // Dataset의 column list: list<ColumnDTO>
+    “name”: ${dataset_name},        // Dataset의 이름: str   
+    “source”: ${dataset_source},    // Dataset의 출처: str   
+    “data_count”: ${data_count},    // Dataset의 총 data(row) 수: int   
+    “created_time”: ${created_time},// Dataset의 생성 시간: Date   
+    “modified_time”: ${mod_time},   // Dataset의 마지막 수정 시간: Date   
+    “columns”: ${column_list},      // Dataset의 column list: list<ColumnDTO>
     (“data_samples”: list) (사용자가 raw 데이터 형식을 안다고 가정 - 추후 샘플 데이터를 보여주는 것으로 확장)
 }
 ColumnDTO
 {
-	“name”: ${column_name}          // Column의 이름: str
+	“name”: ${column_name},         // Column의 이름: str
 	“type”: ${column_data_type}		// Column의 datatype: str ("int", "string", ...)
 }
 404: not exist
 ```
 
 ## 3.3. Feature view 정의
-POST /api/v1/feature-view/
+Feature의 DTO와 feature view의 DTO
+
+``` 
+HTTP request:
+POST /api/v1/feature-views/{dataset_name}	// 변경: 아래 feature view list 요청 부분과 인터페이스를 맞추기 위해 dataset_name을 추가하고 DTO에서 삭제하였다.
 FeatureViewDTO
 {
-	“name”: str,
-	“dataset_name”: str,
-	“features”: list<Feature>,
+	“name”: ${view_name},			// Feature view의 이름: str
+	“features”: ${feature_list}		// Feature view를 구성하는 feature의 목록:
+									// list<FeatureDTO>
 }
 FeatureDTO
 {
-	“name”: str
-	“column_name”: str
+	“name”: ${feature_name},		// Feature의 이름: str
+	“column_name”: ${column_name}	// Feature를 실제로 채우는 dataset의 column 이름: str
+	// 이하에서 location을 어떻게 할지...
 	“column_name2”: str (for loc) Optional
 	“data_type”: str (‘int’, ‘float’, ‘bool’, ‘date’, ‘str’, ‘loc’)
 	“feature_type”: str (‘quantitative’, ‘categorical’, ‘ordinal’, ‘location’)
@@ -91,24 +96,34 @@ FeatureDTO
 Response
 200: success
 409: already exist
+```
 
 ## 3.3. Feature view list 요청
+```
+HTTP request:
 GET /api/v1/feature-view/{dataset_name}
-Response
-[‘view_name1’, ‘view_name2’, ... ]
+Response:
+[${view_name1}, ${view_name2}, ... ]
 404: not exist
-Feature view 요청
-GET /api/v1/feature-view/{dataset_name}/{featureview_name}
-Response
-{
-	“name”: str,
-	“dataset_name”: str,
-	“features”: list<FeatureDTO>
-} // FeatureDTO는 Feature view 정의 때와 동일
-404: not exist
-str: ‘feature view does not exist’ or ‘dataset does not exist’
+```
 
-## 3.4. Feature 요청 (통계량, 실데이터)
+## 3.4. Feature view 요청
+
+```
+HTTP request:
+GET /api/v1/feature-view/{dataset_name}/{view_name}
+Response:
+{
+	“name”: ${view_name},			// Feature view의 이름: str
+	“dataset_name”: ${dataset_name},// Feature view가 정의된 dataset의 이름: str
+	“features”: ${feature_list}		// View를 구성하는 feature의 list: list<FeatureDTO>
+} 									// FeatureDTO는 Feature view 정의 때와 동일
+404: not exist
+str: ‘feature view does not exist’ or ‘dataset does not exist’	// 두 가지 case
+```
+
+## 3.5. Feature 요청 (통계량, 실데이터)
+```
 GET /api/v1/feature
 {
 	“dataset_name”: str,
@@ -151,3 +166,5 @@ Response
 “piechart”: {
 	
 }
+```
+

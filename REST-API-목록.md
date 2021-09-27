@@ -96,7 +96,6 @@ FeatureDTO
 	“feature_type”: str (‘quantitative’, ‘categorical’, ‘ordinal’, ‘location’)
 }
 
-
 Response:
 200: success
 409: already exist

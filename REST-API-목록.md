@@ -133,8 +133,6 @@ str: ‘feature view does not exist’ or ‘dataset does not exist’	// 두 �
 HTTP request:
 GET /api/v1/feature-views/{dataset_name}/{view_name}/{feature_name} // 피처는 뷰에 종속
 {
-	"dataset_name": str,
-	"feature_name": str, (optional) // 이상 두 줄을 uri로 넣는 것을 제안함
 	“statistics”: ${statistic_list}	// 요청하는 통계량 목록: list<StatisticRequestDTO>
 }
 StatisticRequestDTO 

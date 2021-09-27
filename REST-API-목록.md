@@ -45,6 +45,7 @@ REST API 목록
 ``` 
 HTTP request:   
 GET /api/v1/datasets
+
 Response:
 [${dataset_name1}, ${dataset_name2}, ...]
 ```
@@ -54,6 +55,7 @@ Metadata에는 해당 dataset의 column list를 포함한 다양한 정보들이
 ``` 
 HTTP request:   
 GET /api/v1/datasets/{data_name}
+
 Response:   
 {   
     “name”: ${dataset_name},        // Dataset의 이름: str   
@@ -67,7 +69,7 @@ Response:
 ColumnDTO
 {
 	“name”: ${column_name},         // Column의 이름: str
-	“type”: ${column_data_type}	// Column의 datatype: str ("int", "string", ...)
+	“type”: ${column_data_type}		// Column의 datatype: str ("int", "string", ...)
 }
 404: not exist
 ```
@@ -82,18 +84,19 @@ FeatureViewDTO
 {
 	“name”: ${view_name},			// Feature view의 이름: str
 	“features”: ${feature_list}		// Feature view를 구성하는 feature의 목록:
-						// list<FeatureDTO>
+									// list<FeatureDTO>
 }
 FeatureDTO
 {
 	“name”: ${feature_name},		// Feature의 이름: str
-	“column_name”: ${column_name}	        // Feature를 실제로 채우는 dataset의 column 이름: str
+	“column_name”: ${column_name}	// Feature를 실제로 채우는 dataset의 column 이름: str
 	// 이하에서 location을 어떻게 할지...
 	“column_name2”: str (for loc) Optional
 	“data_type”: str (‘int’, ‘float’, ‘bool’, ‘date’, ‘str’, ‘loc’)
 	“feature_type”: str (‘quantitative’, ‘categorical’, ‘ordinal’, ‘location’)
 }
-Response
+
+Response:
 200: success
 409: already exist
 ```
@@ -101,7 +104,8 @@ Response
 ## 3.3. Feature view list 요청
 ```
 HTTP request:
-GET /api/v1/feature-view/{dataset_name}
+GET /api/v1/feature-views/{dataset_name}
+
 Response:
 [${view_name1}, ${view_name2}, ... ]
 404: not exist
@@ -111,51 +115,55 @@ Response:
 
 ```
 HTTP request:
-GET /api/v1/feature-view/{dataset_name}/{view_name}
+GET /api/v1/feature-views/{dataset_name}/{view_name}
+
 Response:
 {
 	“name”: ${view_name},			// Feature view의 이름: str
-	“dataset_name”: ${dataset_name},        // Feature view가 정의된 dataset의 이름: str
+	“dataset_name”: ${dataset_name},// Feature view가 정의된 dataset의 이름: str
 	“features”: ${feature_list}		// View를 구성하는 feature의 list: list<FeatureDTO>
-} 						// FeatureDTO는 Feature view 정의 때와 동일
+} 									// FeatureDTO는 Feature view 정의 때와 동일
 404: not exist
 str: ‘feature view does not exist’ or ‘dataset does not exist’	// 두 가지 case
 ```
 
 ## 3.5. Feature 요청 (통계량, 실데이터)
+
 ```
-GET /api/v1/feature
+HTTP request:
+GET /api/v1/feature-views/{dataset_name}/{view_name}/{feature_name} // 피처는 뷰에 종속
 {
-	“dataset_name”: str,
-	“feature_name”: str, (Optional)
-	“statistics”: list<StatisticRequestDTO> (Optional)
+	"dataset_name": str,
+	"feature_name": str, (optional) // 이상 두 줄을 uri로 넣는 것을 제안함
+	“statistics”: ${statistic_list}	// 요청하는 통계량 목록: list<StatisticRequestDTO>
 }
 StatisticRequestDTO 
 {
-	“name”: str
-	“params”: dict
+	“name”: ${statistic_name},	// 통계량의 이름: str
+	“params”: ${parameter_list}	// 통계량을 구하는 데 사용되는 매개변수 리스트: dict
 }
-Response
+
+Response:
 {
-	“data_type”: str,
-	“feature_type”: str,
-“null_count”: int (null, NaN, NaT)
+	“data_type”: ${data_type},			// Data type: str
+	“feature_type”: ${feature_type},	// Feature type: str
+	“null_count”: ${null_count},		// Null값의 수: int (null 이외에 NaN, NaT 등은 어떻게?)
 	“statistics”: {
-	“{feature_type}_basic”: {
-		“min”: type or null
-		“max”: type or null
-		“stdev”: type or null
-		“median”: type or null
-		“q1”: type or null
-		“q2”: type or null
-		“q3”: type or null
-	}
-	“{statistic_name}”: {
-	}
-	“{statistic_name}”: {
-	}
+		“{feature_type}_basic”: {
+			“min”: type or null
+			“max”: type or null
+			“stdev”: type or null
+			“median”: type or null
+			“q1”: type or null
+			“q2”: type or null
+			“q3”: type or null
+		}
+		“{statistic_name}”: {
+		}
+		“{statistic_name}”: {
+		}
 	…
-}
+	}
 }
 “boxplot”: {
 	

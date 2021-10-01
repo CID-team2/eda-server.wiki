@@ -89,11 +89,11 @@ FeatureViewDTO
 FeatureDTO
 {
 	“name”: ${feature_name},	// Feature의 이름: str
+	"dataset_id": ${dataset_id}	// Dataset의 ID
 	“column_name”: ${column_name}	// Feature를 실제로 채우는 dataset의 column 이름: str
-	// 이하에서 location을 어떻게 할지...
-	“column_name2”: str (for loc) Optional
 	“data_type”: str (‘int’, ‘float’, ‘bool’, ‘date’, ‘str’, ‘loc’)
 	“feature_type”: str (‘quantitative’, ‘categorical’, ‘ordinal’, ‘location’)
+	"children": list<FeatureDTO>	// 복합 Feature의 경우 자식 Feature
 }
 
 Response:
@@ -120,7 +120,6 @@ GET /api/v1/feature-views/{dataset_name}/{view_name}
 Response:
 {
 	“name”: ${view_name},			// Feature view의 이름: str
-	“dataset_name”: ${dataset_name},        // Feature view가 정의된 dataset의 이름: str
 	“features”: ${feature_list}		// View를 구성하는 feature의 list: list<FeatureDTO>
 } 						// FeatureDTO는 Feature view 정의 때와 동일
 404: not exist
